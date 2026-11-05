@@ -1,11 +1,12 @@
 Imports System
-Imports System.Runtime.Serialization
+Imports System.IO
+Imports System.Threading
 
 Module Program
     Sub Main(args As String())
         Dim n1, n2, resultado As Double
         Dim Encendido As Boolean = True
-        While Encendido = True
+        While Encendido = True 'Activado de la calculadora
 
             'Decoración de la calculadora
             Console.WriteLine(" ------------------------------------------")
@@ -19,7 +20,7 @@ Module Program
             Console.WriteLine("|")
             Console.WriteLine(" ------------------------------------------")
 
-
+            'Pantalla de selección de modo
             Console.WriteLine(" Seleccionar un modo")
             Console.WriteLine(" 1.- Sumar")
             Console.WriteLine(" 2.- Restar")
@@ -32,7 +33,7 @@ Module Program
             Console.WriteLine(" ")
             Console.Write(" Modo: ")
 
-
+            'Lectura de modo y selección de números
             Dim Modo As String = Console.ReadLine()
             Select Case Modo
                 Case "1", "2", "3", "4", "5"
@@ -45,44 +46,28 @@ Module Program
                     n1 = CDbl(Console.ReadLine())
 
             End Select
-            Select Case Modo
+            Select Case Modo 'Proceso de las operaciones
                 Case "1"
                     resultado = n1 + n2
-                    Console.ForegroundColor = ConsoleColor.Blue
-                    Console.WriteLine($" Resultado: {resultado}")
-                    Console.ResetColor()
                 Case "2"
                     resultado = n1 - n2
-                    Console.ForegroundColor = ConsoleColor.Blue
-                    Console.WriteLine($" Resultado: {resultado}")
-                    Console.ResetColor()
-                Case "3"
-                    If n2 = 0 Then
+                Case "3" 'Proceso especial para la división
+                    If n2 = 0 Then 'Anti-división por cero
                         Console.ForegroundColor = ConsoleColor.Blue
                         Console.WriteLine($" n2 no puede ser cero")
-                        Console.ResetColor()
                     Else
                         resultado = n1 / n2
                         Console.ForegroundColor = ConsoleColor.Blue
                         Console.WriteLine($" Resultado: {resultado:F5}")
-                        Console.ResetColor()
                     End If
+                    Console.ResetColor()
                 Case "4"
                     resultado = n1 * n2
-                    Console.ForegroundColor = ConsoleColor.Blue
-                    Console.WriteLine($" Resultado: {resultado}")
-                    Console.ResetColor()
                 Case "5"
                     resultado = (n1 ^ n2)
-                    Console.ForegroundColor = ConsoleColor.Blue
-                    Console.WriteLine($" Resultado: {resultado}")
-                    Console.ResetColor()
                 Case "6"
                     resultado = Math.Sqrt(n1)
-                    Console.ForegroundColor = ConsoleColor.Blue
-                    Console.WriteLine($" Resultado: {resultado}")
-                    Console.ResetColor()
-                Case "7"
+                Case "7"   'Decoración de la pantalla de conversiones
                     Console.Clear()
                     Console.WriteLine(" ------------------------------------------")
                     Console.Write(" |")
@@ -94,88 +79,111 @@ Module Program
                     Console.ResetColor()
                     Console.WriteLine("|")
                     Console.WriteLine(" ------------------------------------------")
-
-
                     Console.WriteLine(" 1.- Binario")
                     Console.WriteLine(" 2.- Hexadecimal")
                     Console.WriteLine(" 3.- Octal")
                     Console.Write(" Conversion: ")
 
+                    'Lectura de la opción de conversión
                     Dim Opcion As String = Console.ReadLine()
                     Dim b As Integer = 0
                     Select Case Opcion
                         Case "1"
-                            b = 2
+                            b = 2 'Binario
                         Case "2"
-                            b = 16
+                            b = 16 'Hexadecimal
                         Case "3"
-                            b = 8
+                            b = 8 'Octal
                         Case Else
                             Console.ForegroundColor = ConsoleColor.Red
                             Console.WriteLine(" Opción no válida")
                             Console.ResetColor()
                     End Select
-                    If b = 2 Or b = 16 Or b = 8 Then
-                        Console.Write(" n1: ")
-                        n1 = CDbl(Console.ReadLine())
 
-                        Dim numero As Integer = CInt(n1)
-                        Dim texto As String = ""
-                        Dim residuo As Integer
+                    Select Case b
+                        Case 2, 16, 8
+                            Console.Write(" n1: ")
+                            n1 = CDbl(Console.ReadLine()) 'Recibiendo el número a convertir
 
-                        If numero = 0 Then
-                            texto = "0"
-                        End If
+                            Dim numero As Integer = CInt(n1)
+                            Dim texto As String = ""
+                            Dim residuo As Integer
+                            Dim negativo As Boolean = False 'Control de números negativos
+                            If numero < 0 Then
+                                negativo = True
+                                numero = -numero 'Invirtiendo el número para convertirlo
+                            End If
 
-                        While numero > 0
-                            residuo = numero Mod b
-                            Select Case residuo
+                            If numero = 0 Then
+                                texto = "0"
+                            End If
 
-                                Case 10
-                                    texto = "A" & texto
-                                Case 11
-                                    texto = "B" & texto
-                                Case 12
-                                    texto = "C" & texto
-                                Case 13
-                                    texto = "D" & texto
-                                Case 14
-                                    texto = "E" & texto
-                                Case 15
-                                    texto = "F" & texto
-                                Case Else
-                                    texto = residuo & texto
-                            End Select
-                            numero = numero \ b
-                        End While
-                        Console.ForegroundColor = ConsoleColor.Blue
-                        Console.WriteLine($" Resultado: {texto}")
-                        Console.ResetColor()
-                    End If
+                            While numero > 0
+                                residuo = numero Mod b
+                                Select Case residuo
+                                    Case 10
+                                        texto = "A" & texto
+                                    Case 11
+                                        texto = "B" & texto
+                                    Case 12
+                                        texto = "C" & texto
+                                    Case 13
+                                        texto = "D" & texto
+                                    Case 14
+                                        texto = "E" & texto
+                                    Case 15
+                                        texto = "F" & texto
+                                    Case Else
+                                        texto = residuo & texto
+                                End Select
+                                numero = numero \ b
+                            End While
+                            'Agregando el - al numero si es negativo
+                            If negativo = True Then
+                                texto = "-" & texto
+                            End If
+                            'Resultado de la conversión
+                            Console.ForegroundColor = ConsoleColor.Blue
+                            Console.WriteLine($" Resultado: {texto}")
+                            Console.ResetColor()
+                    End Select
                 Case "8"
                     Console.ForegroundColor = ConsoleColor.Red
                     Console.WriteLine(" Turning OFF")
                     Console.ResetColor()
+                    Thread.Sleep(750)
                     Encendido = False
-                Case Else
+                Case Else 'Numero raro
                     Console.ForegroundColor = ConsoleColor.Red
                     Console.WriteLine(" Opción no válida")
                     Console.ResetColor()
-
-                    'Numero raro
             End Select
-            If Modo <> "8" Then
+            'Mostrando el resultado de las operaciones
+            Select Case Modo
+                Case "1", "2", "4", "5", "6"
+                    Console.ForegroundColor = ConsoleColor.Blue
+                    Console.WriteLine($" Resultado: {resultado}")
+                    Console.ResetColor()
+            End Select
+            If Modo <> "8" Then 'Otro calculo
                 Console.WriteLine(" ------------------------------------------")
                 Console.Write(" ¿Otro cálculo? (s/n): ")
                 Dim OtroCalculo As String = Console.ReadLine()
                 If OtroCalculo = "n" Or OtroCalculo = "N" Then
                     Encendido = False
-                End If
-                If OtroCalculo = "s" Or OtroCalculo = "S" Then
+                ElseIf OtroCalculo = "s" Or OtroCalculo = "S" Then
+                    Encendido = True
+                    Console.Clear()
+                Else
+                    Encendido = True
+                    Console.ForegroundColor = ConsoleColor.Red
+                    Console.WriteLine(" Opción no válida")
+                    Console.ResetColor()
+                    Thread.Sleep(1500)
                     Console.Clear()
                 End If
             End If
         End While
-        Console.ReadKey()
+
     End Sub
 End Module
