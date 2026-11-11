@@ -12,10 +12,10 @@ Module Program
             Console.WriteLine(" ------------------------------------------")
             Console.Write(" |")
             Console.BackgroundColor = ConsoleColor.White
-            Console.Write("             ")
+            Console.Write("              ")
             Console.ForegroundColor = ConsoleColor.Black
             Console.Write("CALCULADORA")
-            Console.Write("                ")
+            Console.Write("               ")
             Console.ResetColor()
             Console.WriteLine("|")
             Console.WriteLine(" ------------------------------------------")
@@ -53,7 +53,7 @@ Module Program
                     resultado = n1 - n2
                 Case "3" 'Proceso especial para la división
                     If n2 = 0 Then 'Anti-división por cero
-                        Console.ForegroundColor = ConsoleColor.Blue
+                        Console.ForegroundColor = ConsoleColor.Red
                         Console.WriteLine($" n2 no puede ser cero")
                     Else
                         resultado = n1 / n2
@@ -72,16 +72,17 @@ Module Program
                     Console.WriteLine(" ------------------------------------------")
                     Console.Write(" |")
                     Console.BackgroundColor = ConsoleColor.White
-                    Console.Write("             ")
+                    Console.Write("              ")
                     Console.ForegroundColor = ConsoleColor.Black
                     Console.Write("Conversiones")
-                    Console.Write("                ")
+                    Console.Write("              ")
                     Console.ResetColor()
                     Console.WriteLine("|")
                     Console.WriteLine(" ------------------------------------------")
                     Console.WriteLine(" 1.- Binario")
                     Console.WriteLine(" 2.- Hexadecimal")
                     Console.WriteLine(" 3.- Octal")
+                    Console.WriteLine(" 4.- Volver al menu principal") ' Arreglar
                     Console.Write(" Conversion: ")
 
                     'Lectura de la opción de conversión
@@ -94,6 +95,11 @@ Module Program
                             b = 16 'Hexadecimal
                         Case "3"
                             b = 8 'Octal
+                        Case "4"
+                            Encendido = False
+                            Console.Clear()
+                            Encendido = True
+                            Continue While
                         Case Else
                             Console.ForegroundColor = ConsoleColor.Red
                             Console.WriteLine(" Opción no válida")
@@ -108,6 +114,7 @@ Module Program
                             Dim numero As Integer = CInt(n1)
                             Dim texto As String = ""
                             Dim residuo As Integer
+
                             Dim negativo As Boolean = False 'Control de números negativos
                             If numero < 0 Then
                                 negativo = True
@@ -119,8 +126,9 @@ Module Program
                             End If
 
                             While numero > 0
-                                residuo = numero Mod b
-                                Select Case residuo
+                                residuo = numero Mod b 'Obteniendo el residuo
+
+                                Select Case residuo 'Caso de hex
                                     Case 10
                                         texto = "A" & texto
                                     Case 11
@@ -133,15 +141,18 @@ Module Program
                                         texto = "E" & texto
                                     Case 15
                                         texto = "F" & texto
-                                    Case Else
+                                    Case Else 'Preparando el resultado
                                         texto = residuo & texto
                                 End Select
+
                                 numero = numero \ b
                             End While
+
                             'Agregando el - al numero si es negativo
                             If negativo = True Then
                                 texto = "-" & texto
                             End If
+
                             'Resultado de la conversión
                             Console.ForegroundColor = ConsoleColor.Blue
                             Console.WriteLine($" Resultado: {texto}")
@@ -151,8 +162,9 @@ Module Program
                     Console.ForegroundColor = ConsoleColor.Red
                     Console.WriteLine(" Turning OFF")
                     Console.ResetColor()
-                    Thread.Sleep(750)
+                    Thread.Sleep(500)
                     Encendido = False
+
                 Case Else 'Numero raro
                     Console.ForegroundColor = ConsoleColor.Red
                     Console.WriteLine(" Opción no válida")
@@ -179,7 +191,7 @@ Module Program
                     Console.ForegroundColor = ConsoleColor.Red
                     Console.WriteLine(" Opción no válida")
                     Console.ResetColor()
-                    Thread.Sleep(1500)
+                    Thread.Sleep(750)
                     Console.Clear()
                 End If
             End If
