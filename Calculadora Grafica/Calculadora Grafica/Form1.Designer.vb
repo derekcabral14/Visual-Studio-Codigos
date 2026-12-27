@@ -355,12 +355,12 @@ Partial Class F
         R_Hex.AutoSize = True
         R_Hex.BackColor = SystemColors.ControlDarkDark
         R_Hex.Cursor = Cursors.Hand
-        R_Hex.Font = New Font("Segoe UI", 9F)
-        R_Hex.Location = New Point(46, 124)
+        R_Hex.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        R_Hex.Location = New Point(47, 125)
         R_Hex.Margin = New Padding(3, 3, 4, 3)
-        R_Hex.MinimumSize = New Size(70, 25)
+        R_Hex.MinimumSize = New Size(63, 21)
         R_Hex.Name = "R_Hex"
-        R_Hex.Size = New Size(70, 25)
+        R_Hex.Size = New Size(63, 21)
         R_Hex.TabIndex = 33
         R_Hex.Text = "HEX"
         R_Hex.UseVisualStyleBackColor = False
@@ -371,11 +371,11 @@ Partial Class F
         R_Bin.BackColor = SystemColors.ControlDarkDark
         R_Bin.Cursor = Cursors.Hand
         R_Bin.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
-        R_Bin.Location = New Point(113, 124)
+        R_Bin.Location = New Point(119, 125)
         R_Bin.Margin = New Padding(3, 3, 4, 3)
-        R_Bin.MinimumSize = New Size(70, 25)
+        R_Bin.MinimumSize = New Size(63, 21)
         R_Bin.Name = "R_Bin"
-        R_Bin.Size = New Size(70, 25)
+        R_Bin.Size = New Size(63, 21)
         R_Bin.TabIndex = 34
         R_Bin.Text = "BIN"
         R_Bin.UseVisualStyleBackColor = False
@@ -384,13 +384,16 @@ Partial Class F
         ' 
         R_Dec.AutoSize = True
         R_Dec.BackColor = SystemColors.ControlDarkDark
+        R_Dec.Checked = True
         R_Dec.Cursor = Cursors.Hand
-        R_Dec.Location = New Point(46, 149)
+        R_Dec.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        R_Dec.Location = New Point(47, 146)
         R_Dec.Margin = New Padding(3, 3, 4, 3)
-        R_Dec.MinimumSize = New Size(70, 25)
+        R_Dec.MinimumSize = New Size(63, 21)
         R_Dec.Name = "R_Dec"
-        R_Dec.Size = New Size(70, 25)
+        R_Dec.Size = New Size(63, 21)
         R_Dec.TabIndex = 36
+        R_Dec.TabStop = True
         R_Dec.Text = "DEC"
         R_Dec.UseVisualStyleBackColor = False
         ' 
@@ -400,11 +403,11 @@ Partial Class F
         R_Oct.BackColor = SystemColors.ControlDarkDark
         R_Oct.Cursor = Cursors.Hand
         R_Oct.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
-        R_Oct.Location = New Point(113, 149)
+        R_Oct.Location = New Point(119, 146)
         R_Oct.Margin = New Padding(3, 3, 4, 3)
-        R_Oct.MinimumSize = New Size(70, 25)
+        R_Oct.MinimumSize = New Size(63, 21)
         R_Oct.Name = "R_Oct"
-        R_Oct.Size = New Size(70, 25)
+        R_Oct.Size = New Size(63, 21)
         R_Oct.TabIndex = 35
         R_Oct.Text = "OCT"
         R_Oct.UseVisualStyleBackColor = False
@@ -450,7 +453,7 @@ Partial Class F
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = SystemColors.ControlLightLight
-        ClientSize = New Size(482, 434)
+        ClientSize = New Size(458, 415)
         Controls.Add(B_Punto)
         Controls.Add(R_Dec)
         Controls.Add(B_OCT)
